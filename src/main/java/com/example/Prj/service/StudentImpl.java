@@ -2,12 +2,16 @@ package com.example.Prj.service;
 
 import com.example.Prj.dto.request.StudentRequest;
 import com.example.Prj.dto.response.StudentResponse;
+import com.example.Prj.exception.AppException;
+import com.example.Prj.exception.ErrorCode;
 import com.example.Prj.mapper.StudentMapstruct;
 import com.example.Prj.repository.StudentRepository;
 import com.example.Prj.entity.Student;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,10 +26,12 @@ public class StudentImpl implements StudentService {
 
     @Override
     public StudentResponse saveStudent (StudentRequest studentRequest) {
+        if(studentRepository.existsByName(studentRequest.getName())){
+            throw new AppException(ErrorCode.USER_EXISTS);
+        }
         Student student= studentMapstruct.toStudent(studentRequest);
-        student.setId(null);
-        StudentResponse studentResponse = studentMapstruct.toStudentResponse(studentRepository.save(student));
-        return studentResponse;
+        PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
+        return studentMapstruct.toStudentResponse(studentRepository.save(student));
     }
 
     @Override
@@ -48,4 +54,8 @@ public class StudentImpl implements StudentService {
         studentRepository.delete(student);
     }
 
+    @Override
+    public StudentResponse updateStudent(StudentRequest studentRequest) {
+        return null;
+    }
 }

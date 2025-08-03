@@ -22,10 +22,9 @@ public class StudentController{
 
     @PostMapping("/student")
     public ApiResponse<StudentResponse> saveStudent(@RequestBody @Valid StudentRequest studentRequest) {
-        StudentResponse response = studentService.saveStudent(studentRequest);
         return ApiResponse.<StudentResponse>builder()
                 .message("Save success")
-                .result(response)
+                .result(studentService.saveStudent(studentRequest))
                 .build();
 
     }

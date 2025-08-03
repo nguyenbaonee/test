@@ -12,4 +12,5 @@ public interface StudentService {
     List<StudentResponse> getAllStudent();
     StudentResponse getStudent(String id);
     void deleteStudent(String id);
+    StudentResponse updateStudent(StudentRequest studentRequest);
 }
